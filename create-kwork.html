@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Создать кворк — Kwork Clone</title>
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/kworks.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="create-kwork">
+  <header class="header"><div class="container header-top">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="logo"><span>Kwork</span></a>
+    <div class="search"></div>
+    <nav class="nav"><a href="categories.html">Категории</a></nav>
+    <div id="auth-box" class="user-menu"></div>
+  </div></header>
+  <main class="container">
+    <div class="section mt-16">
+      <h1 id="form-title" class="m-0">Создать кворк</h1>
+      <form id="kwork-form" class="form mt-12">
+        <label>Заголовок</label>
+        <input type="text" name="title" placeholder="Например: Сделаю логотип" required>
+        <label>Цена (₽)</label>
+        <input type="number" min="0" step="100" name="price" placeholder="2000" required>
+        <label>Категория</label>
+        <select name="category" required></select>
+        <label>Изображение (URL)</label>
+        <input type="url" name="image" placeholder="https://...">
+        <label>Описание</label>
+        <textarea name="description" placeholder="Опишите услугу" required></textarea>
+        <div class="actions"><button class="btn btn-primary" type="submit">Сохранить</button></div>
+      </form>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container inner">
+      <div>© 2025 Kwork Clone. Неофициальная копия для обучения.</div>
+      <div>
+        <a href="about.html">О нас</a> ·
+        <a href="faq.html">FAQ</a> ·
+        <a href="reviews.html">Отзывы</a>
+      </div>
+    </div>
+  </footer>
+</body></html>

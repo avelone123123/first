@@ -1,0 +1,140 @@
+/* Base styles for Kwork-like frontend clone */
+:root{
+  --brand-green:#00c853;
+  --brand-green-2:#00b34a;
+  --brand-dark:#1f1f1f;
+  --text:#1f1f1f;
+  --muted:#65707a;
+  --bg:#f7f7f8;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --danger:#ff3b30;
+  --star:#ffb400;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.55;
+}
+img{max-width:100%;display:block}
+.container{width:min(1140px,100% - 32px);margin:0 auto}
+.hidden{display:none!important}
+
+/* Header */
+.header{
+  position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border);
+}
+.header-top{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:36px;height:36px}
+.logo span{font-weight:700;font-size:20px;color:var(--brand-dark)}
+
+.search{flex:1;display:flex;gap:8px}
+.search input[type="search"]{
+  flex:1;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff
+}
+.search button{padding:10px 14px;border-radius:8px;border:0;background:var(--brand-green);color:#fff;font-weight:600;cursor:pointer}
+.search button:hover{background:var(--brand-green-2)}
+
+.nav{display:flex;align-items:center;gap:14px}
+.nav a,.nav button{
+  text-decoration:none;color:var(--brand-dark);font-weight:500;background:transparent;border:0;cursor:pointer
+}
+.nav a:hover{color:var(--brand-green)}
+
+.user-menu{margin-left:auto;display:flex;align-items:center;gap:10px}
+.user-avatar{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);object-fit:cover}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--brand-dark);cursor:pointer}
+.btn:hover{border-color:#cfd3d8}
+.btn-primary{background:var(--brand-green);border-color:var(--brand-green);color:#fff}
+.btn-primary:hover{background:var(--brand-green-2);border-color:var(--brand-green-2)}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn-icon{padding:8px;border-radius:8px}
+.btn-outline{background:#fff;border:1px solid var(--border)}
+
+/* Tabs / categories */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{padding:8px 12px;border-radius:20px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px}
+.tab.active,.tab:hover{background:var(--brand-green);border-color:var(--brand-green);color:#fff}
+
+/* Grids */
+.kwork-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 1px 1px rgba(0,0,0,.02)}
+.card .thumb{aspect-ratio:16/9;background:#eef1f4;display:flex;align-items:center;justify-content:center}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .content{padding:12px}
+.card .title{font-weight:600;margin:0 0 6px;font-size:15px}
+.card .seller{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:8px 0}
+.card .seller img{width:24px;height:24px;border-radius:50%;border:1px solid var(--border)}
+.card .meta{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-weight:700;color:var(--brand-dark)}
+.badge{display:inline-block;background:#eefaf1;color:#0e7a3d;border:1px solid #c8f2d7;font-size:12px;padding:2px 8px;border-radius:999px}
+.fav{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.fav.active{color:var(--brand-green)}
+
+/* Kwork page */
+.kwork-layout{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.section h2{margin:0 0 10px;font-size:18px}
+
+/* Forms */
+.form{display:grid;gap:12px}
+.form label{font-size:13px;color:var(--muted)}
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"],
+.form input[type="url"],
+.form input[type="number"],
+.form textarea,
+.form select{
+  width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:14px
+}
+.form textarea{min-height:120px;resize:vertical}
+.form .actions{display:flex;gap:10px;margin-top:8px}
+
+/* Tables / lists */
+.list{display:grid;gap:12px}
+.row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px}
+
+/* Footer */
+.footer{margin-top:24px;border-top:1px solid var(--border);background:#fff}
+.footer .inner{padding:20px 0;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--muted);font-size:14px}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.4);z-index:100}
+.modal.open{display:flex}
+.modal .dialog{width:min(520px,92vw);background:#fff;border-radius:12px;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.15);overflow:hidden}
+.modal .dialog header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+.modal .dialog .body{padding:16px}
+
+/* Utility */
+.m-0{margin:0}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.center{text-align:center}
+.note{font-size:13px;color:var(--muted)}
+.star{color:var(--star)}
+
+/* Messages */
+.messages{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.threads{background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px}
+.thread{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer}
+.thread:hover{background:#f2f4f7}
+.thread.active{background:#e9fbf0}
+.chat{background:#fff;border:1px solid var(--border);border-radius:12px;display:grid;grid-template-rows:auto 1fr auto}
+.chat header{padding:12px 16px;border-bottom:1px solid var(--border)}
+.chat .history{padding:12px 16px;overflow:auto;max-height:60vh}
+.msg{margin:8px 0;padding:10px 12px;border-radius:12px;max-width:75%}
+.msg.me{background:#e9fbf0;margin-left:auto}
+.msg.other{background:#f2f4f7}
+.chat .composer{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+.chat .composer input{flex:1}
+
+/* Auth cards */
+.auth-card{width:min(520px,100%);margin:24px auto}
+.auth-card .card{padding:16px}
+
+/* Mobile tweaks in responsive.css */

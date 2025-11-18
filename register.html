@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — Kwork Clone</title>
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/kworks.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="auth-register">
+  <header class="header"><div class="container header-top">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="logo"><span>Kwork</span></a>
+    <div class="search"></div>
+    <nav class="nav"><a href="categories.html">Категории</a></nav>
+    <div id="auth-box" class="user-menu"></div>
+  </div></header>
+  <main class="container auth-card">
+    <div class="card">
+      <h1 class="m-0">Регистрация</h1>
+      <form id="register-form" class="form mt-12">
+        <label>Имя</label>
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <label>Email</label>
+        <input type="email" name="email" placeholder="email@example.com" required>
+        <label>Пароль</label>
+        <input type="password" name="password" placeholder="Придумайте пароль" required>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Создать аккаунт</button>
+          <a class="btn" href="login.html">Войти</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      const f=document.getElementById('register-form');
+      f.addEventListener('submit', function(e){e.preventDefault();
+        try{ Auth.register({name:f.name.value, email:f.email.value, password:f.password.value}); location.href='index.html'; }
+        catch(err){ alert(err.message) }
+      });
+    });
+  </script>
+</body></html>

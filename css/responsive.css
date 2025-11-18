@@ -1,0 +1,15 @@
+/* Responsive tweaks */
+@media (max-width: 1024px){
+  .kwork-grid{grid-template-columns:repeat(3,1fr)}
+  .kwork-layout{grid-template-columns:1fr}
+}
+@media (max-width: 768px){
+  .header-top{flex-wrap:wrap}
+  .search{order:3;width:100%}
+  .kwork-grid{grid-template-columns:repeat(2,1fr)}
+  .messages{grid-template-columns:1fr}
+}
+@media (max-width: 520px){
+  .kwork-grid{grid-template-columns:1fr}
+  .nav{display:none}
+}

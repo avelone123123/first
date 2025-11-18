@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск — Kwork Clone</title>
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/kworks.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="search">
+  <header class="header"><div class="container header-top">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="logo"><span>Kwork</span></a>
+    <form id="search-form" class="search"><input id="search-input" type="search" name="q" placeholder="Поиск услуг..."><button type="submit">Найти</button></form>
+    <nav class="nav"><a href="categories.html">Категории</a></nav>
+    <div id="auth-box" class="user-menu"></div>
+  </div></header>
+  <main class="container">
+    <h1 class="mt-16">Результаты поиска</h1>
+    <div id="kwork-list" class="kwork-grid mt-12"></div>
+  </main>
+  <footer class="footer">
+    <div class="container inner">
+      <div>© 2025 Kwork Clone. Неофициальная копия для обучения.</div>
+      <div>
+        <a href="about.html">О нас</a> ·
+        <a href="faq.html">FAQ</a> ·
+        <a href="reviews.html">Отзывы</a>
+      </div>
+    </div>
+  </footer>
+</body></html>

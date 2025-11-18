@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Профиль — Kwork Clone</title>
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/kworks.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="profile">
+  <header class="header"><div class="container header-top">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="logo"><span>Kwork</span></a>
+    <form id="search-form" class="search"><input type="search" name="q" placeholder="Поиск услуг..."><button type="submit">Найти</button></form>
+    <nav class="nav"><a href="categories.html">Категории</a></nav>
+    <div id="auth-box" class="user-menu"></div>
+  </div></header>
+  <main class="container">
+    <div class="grid-2 mt-16">
+      <div class="section">
+        <h2 class="m-0">Профиль</h2>
+        <form id="profile-form" class="form mt-12">
+          <label>Имя</label>
+          <input name="name" type="text" required>
+          <label>Email (нельзя изменить)</label>
+          <input name="email" type="email" disabled>
+          <label>Аватар (URL)</label>
+          <input name="avatar" type="url" placeholder="https://...">
+          <label>О себе</label>
+          <textarea name="bio" placeholder="Коротко о вас"></textarea>
+          <div class="actions"><button class="btn btn-primary" type="submit">Сохранить</button></div>
+        </form>
+      </div>
+      <div class="section">
+        <h2 class="m-0">Мои кворки</h2>
+        <div id="my-kworks" class="list mt-12"></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      const me=Auth.getCurrentUser(); if(!me){ location.href='login.html'; return }
+      const mine = Kworks.list({sellerId:me.id});
+      const list=document.getElementById('my-kworks');
+      list.innerHTML = mine.map(k=>`<div class="row"><div>${k.title}</div><div>${k.price.toLocaleString('ru-RU')} ₽</div><div><a class="btn" href="create-kwork.html?id=${k.id}">Редактировать</a> <a class="btn" href="kwork.html?id=${k.id}">Открыть</a></div></div>`).join('')||'<div class="note">Пока нет кворков</div>';
+    });
+  </script>
+  <footer class="footer">
+    <div class="container inner">
+      <div>© 2025 Kwork Clone. Неофициальная копия для обучения.</div>
+      <div>
+        <a href="about.html">О нас</a> ·
+        <a href="faq.html">FAQ</a> ·
+        <a href="reviews.html">Отзывы</a>
+      </div>
+    </div>
+  </footer>
+</body></html>
